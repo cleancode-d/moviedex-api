@@ -1,10 +1,10 @@
 
 import express from "express";
+import { getAllUsers, getUserById } from "../controllers/userController.js";
 
-const router = express.Router()
+const router = express.Router();
 
-router.get("/hello", (req, res) => {
-    res.json({ message: "hello" });
-})
+router.get("/", getAllUsers);
+router.get("/:id", getUserById);
 
 export default router;

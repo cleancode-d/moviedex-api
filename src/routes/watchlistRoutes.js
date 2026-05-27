@@ -1,10 +1,18 @@
 
 import express from "express";
+import { addToWatchlist, removeFromWatchlist, updateWatchlistItem } from '../controllers/watchlistController.js'
 
-const router = express.Router()
+import { authMiddleware } from "../middleware/authMiddleware.js";
+import { validateRequest } from "../middleware/validateRequest.js";
+import { addToWatchlistSchema } from "../validators/watchlistValidators.js";
 
-router.get("/hello", (req, res) => {
-    res.json({ message: "hello" });
-})
+const router = express.Router();
+
+router.use(authMiddleware);
+
+router.post("/", validateRequest(addToWatchlistSchema), addToWatchlist);
+router.put("/:id", updateWatchlistItem);
+router.delete("/:id", removeFromWatchlist);
+
 
 export default router;
