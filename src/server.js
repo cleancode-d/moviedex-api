@@ -10,8 +10,14 @@ import userRoutes from "./routes/userRoutes.js";
 import watchlistRoutes from "./routes/watchlistRoutes.js";
 
 config();
+connectdb();
 
 const app = express();
+
+// body parsing middlewars
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 app.use("/auth", authRoutes);
 app.use("/movies", movieRoutes);
